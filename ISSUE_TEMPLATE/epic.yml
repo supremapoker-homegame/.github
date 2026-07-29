@@ -1,0 +1,103 @@
+# Issue Form: Epic — iniciativa que atravessa repos/areas.
+# `type:` precisa casar EXATAMENTE com o nome do Issue Type da org (emoji incluido),
+# senao o form fica invalido e desaparece do seletor.
+# 1 e preenchido pelo sync-issue-templates.sh.
+name: 🎯 Epic
+description: Iniciativa grande, quebrada em sub-issues
+title: "[EPIC]: "
+type: "🎯 Epic"
+projects: ["supremapoker-homegame/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Epic = iniciativa quebrada em sub-issues (Features/Tasks). Depois de criar, converta
+        os itens da tasklist em **sub-issues** — o workflow *Auto-add sub-issues* do board
+        adiciona cada uma automaticamente ao Project.
+
+        Antes de abrir: **checar duplicata** (`gh project item-list` + `gh search issues`) e
+        passar pela contestação por 3 agentes. Ver `.claude/skills/board-homegame`.
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto e objetivo
+      description: Por que esta iniciativa existe? Qual resultado de negócio esperamos?
+    validations:
+      required: true
+
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo incluído
+      description: O que ESTÁ dentro deste Epic.
+      placeholder: |
+        - ...
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: fora_escopo
+    attributes:
+      label: Fora do escopo
+      description: O que explicitamente NÃO está incluído. É o que impede o Epic de crescer sem decisão.
+    validations:
+      required: true
+
+  - type: textarea
+    id: subtasks
+    attributes:
+      label: Sub-tasks por repo
+      description: Tasklist — cada item vira uma sub-issue no repo indicado.
+      value: |
+        ```[tasklist]
+        ### homegame
+        - [ ] ...
+        ### docs
+        - [ ] ...
+        ```
+    validations:
+      required: true
+
+  - type: dropdown
+    id: repos
+    attributes:
+      label: Repos afetados
+      multiple: true
+      options:
+        - "homegame (código)"
+        - "docs (hub)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: Critérios de conclusão (DoD do Epic)
+      placeholder: |
+        - [ ] Todas as sub-issues fechadas
+        - [ ] Validado em staging com evidência
+        - [ ] Em produção (release cortado) sem regressão
+        - [ ] knowledge/ atualizado no repo docs
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade
+      options:
+        - "P0 · Crítica"
+        - "P1 · Alta"
+        - "P2 · Média"
+        - "P3 · Baixa"
+      default: 1
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependências
+      description: Outros Epics/issues, decisões pendentes, terceiros.

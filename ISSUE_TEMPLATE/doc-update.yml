@@ -1,0 +1,48 @@
+# Issue Form: atualizacao de documentacao (repo docs).
+# 1 e preenchido pelo sync-issue-templates.sh.
+name: 📚 Atualização de doc
+description: Doc desatualizada, errada ou faltando no repo docs
+title: "[Doc]: "
+type: "☑️ Task"
+labels: ["documentation"]
+projects: ["supremapoker-homegame/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Doc errada é pior que doc ausente — alguém vai confiar nela. Obrigado por reportar.
+
+  - type: input
+    id: local
+    attributes:
+      label: Onde
+      description: Caminho e seção.
+      placeholder: "ex.: knowledge/README.md §Gotchas canônicos"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado / faltando
+      description: Se a doc afirma algo falso, diga **qual afirmação** e **como você verificou**.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência
+      description: O comando que você rodou e a saída que contradiz a doc. **Não cole segredo.**
+      render: shell
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade
+      options:
+        - "P0 · Crítica"
+        - "P1 · Alta"
+        - "P2 · Média"
+        - "P3 · Baixa"
+      default: 2

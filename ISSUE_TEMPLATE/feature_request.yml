@@ -1,0 +1,85 @@
+# Issue Form: Feature — nova funcionalidade ou melhoria.
+# 1 e preenchido pelo sync-issue-templates.sh.
+name: ✨ Feature
+description: Nova funcionalidade ou melhoria
+title: "[Feature]: "
+type: "✨ Feature"
+labels: ["enhancement"]
+projects: ["supremapoker-homegame/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir: **checar duplicata** e passar pela contestação por 3 agentes
+        (ver `.claude/skills/board-homegame`).
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Qual dor isso resolve? Descreva o problema, não a solução.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: O que fazer. Se souber onde no código, cite `arquivo:linha`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: O que mais foi avaliado e por que foi descartado. Inclua "não fazer nada".
+
+  - type: textarea
+    id: fora_escopo
+    attributes:
+      label: Fora do escopo
+      description: O que explicitamente NÃO entra.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: repos
+    attributes:
+      label: Repos afetados
+      multiple: true
+      options:
+        - "homegame (código)"
+        - "docs (hub)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade
+      options:
+        - "P0 · Crítica"
+        - "P1 · Alta"
+        - "P2 · Média"
+        - "P3 · Baixa"
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Testáveis. Como saberemos que está pronto?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: refs
+    attributes:
+      label: Referências
+      description: Epic pai, specs, prints, links.

@@ -1,0 +1,62 @@
+# Issue Form: Task — unidade de trabalho tecnica dentro de Feature/Epic.
+# 1 e preenchido pelo sync-issue-templates.sh.
+name: ☑️ Task
+description: Unidade de trabalho técnica dentro de uma Feature/Epic
+title: "[Task]: "
+type: "☑️ Task"
+projects: ["supremapoker-homegame/1"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que precisa ser feito, tecnicamente. Cite `arquivo:linha` quando souber.
+    validations:
+      required: true
+
+  - type: input
+    id: pai
+    attributes:
+      label: Feature/Epic pai
+      description: Número da issue pai. Prefira vincular como **sub-issue** depois de criar.
+      placeholder: "#"
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      placeholder: |
+        - [ ] ...
+        - [ ] Testes passando
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - "homegame (código)"
+        - "docs (hub)"
+        - "Infra / CI-CD"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade
+      options:
+        - "P0 · Crítica"
+        - "P1 · Alta"
+        - "P2 · Média"
+        - "P3 · Baixa"
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas técnicas
+      description: Ponteiros de código, decisões de design, riscos, links.

@@ -1,0 +1,13 @@
+# Configuracao dos Issue Forms — forca o uso de template e aponta atalhos.
+# 1 e preenchido pelo sync-issue-templates.sh.
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Vulnerabilidade de segurança (canal privado)
+    url: https://github.com/supremapoker-homegame/homegame/security/advisories/new
+    about: NUNCA reporte vulnerabilidade em issue pública. Use um Security Advisory privado.
+  - name: 📚 Documentação do projeto (repo docs)
+    url: https://github.com/supremapoker-homegame/docs
+    about: Guias, convenções, knowledge base, onboarding e protocolo de sessão.
+  - name: 📋 Board do projeto
+    url: https://github.com/orgs/supremapoker-homegame/projects/1
+    about: Acompanhe o fluxo (Ideação → Em Prod) no Project da org.
